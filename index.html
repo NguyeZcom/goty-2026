@@ -997,6 +997,78 @@
         .rewards-box { padding: 18px; }
       }
 
+
+      /* Mục 5 — Danh sách trúng thưởng: cùng theme vàng/tím của trang.
+         Danh sách dạng dòng: hạng + tên/mã đã che bên trái, tên game vàng
+         gold bên phải; desktop 2 cột, mobile 1 cột và tên game xuống
+         dưới tên người trúng. Không dùng bảng nhiều cột. */
+      .winners-intro { margin: 0; color: var(--muted); font-size: 0.95rem; line-height: 1.7; max-width: 900px; }
+      /* Video quay thưởng nhúng YouTube: 16:9, full chiều ngang khối */
+      .winners-video {
+        margin: 20px 0 0; width: 100%; aspect-ratio: 16 / 9;
+        background: var(--panel);
+        border: 1.5px solid var(--line-gold); border-radius: var(--radius);
+        overflow: hidden;
+      }
+      .winners-video iframe { display: block; width: 100%; height: 100%; border: 0; }
+      .winner-group-title { margin: 30px 0 6px; font-size: 1.13rem; font-weight: 800; line-height: 1.3; }
+      .winner-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: column; column-gap: 36px; }
+      /* Thứ hạng chạy dọc hết cột trái rồi mới sang cột phải, không zigzag */
+      .winner-list--13 { grid-template-rows: repeat(7, auto); }
+      .winner-list--26 { grid-template-rows: repeat(13, auto); }
+      .winner-row { display: flex; align-items: baseline; gap: 10px; padding: 9px 2px; border-top: 1px solid rgba(148, 128, 255, 0.14); min-width: 0; }
+      .winner-rank { flex: none; width: 38px; font-weight: 800; color: var(--gold-2); font-variant-numeric: tabular-nums; font-size: 0.92rem; }
+      .winner-main { flex: 1 1 auto; min-width: 0; }
+      .winner-name { display: block; font-weight: 700; font-size: 0.94rem; line-height: 1.35; }
+      .winner-code { display: block; color: var(--muted-2); font-size: 0.79rem; letter-spacing: 0.02em; line-height: 1.45; white-space: nowrap; }
+      .winner-game { flex: 0 1 46%; text-align: right; color: var(--gold-2); font-weight: 700; font-size: 0.92rem; line-height: 1.4; }
+      .claim-box { margin-top: 32px; background: var(--panel); border: 1px solid var(--line-gold); border-radius: var(--radius); padding: 22px; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35); }
+      .claim-box h3 { margin: 0 0 6px; font-size: 1.13rem; font-weight: 800; line-height: 1.3; }
+      .claim-box .claim-hint { margin: 0 0 14px; color: var(--muted); font-size: 0.92rem; line-height: 1.6; }
+      .claim-row { display: flex; gap: 10px; flex-wrap: wrap; }
+      .claim-row .claim-input { flex: 1 1 260px; width: auto; }
+      .claim-row .claim-input::placeholder { color: #554d78; letter-spacing: 0.04em; }
+      .claim-btn {
+        background: linear-gradient(180deg, var(--gold-2), var(--gold) 55%, #d99a22);
+        border: none; color: #241300; font-weight: 900; font-size: 0.95rem;
+        border-radius: 10px; padding: 12px 26px; min-height: 3rem; cursor: pointer;
+        box-shadow: 0 10px 28px rgba(242, 182, 60, 0.28); white-space: nowrap;
+      }
+      .claim-btn:hover { filter: brightness(1.07); }
+      .claim-btn:focus-visible, .claim-copy-btn:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 2px; }
+      .claim-result { margin-top: 16px; }
+      .claim-result[hidden] { display: none !important; }
+      .claim-msg { margin: 0; padding: 13px 16px; border-radius: 10px; font-size: 0.94rem; font-weight: 700; line-height: 1.55; }
+      .claim-msg.is-info { background: rgba(242, 182, 60, 0.09); border: 1px solid var(--line-gold); color: var(--gold-2); }
+      .claim-msg.is-error { background: rgba(255, 122, 122, 0.09); border: 1px solid rgba(255, 122, 122, 0.5); color: var(--danger); }
+      .claim-btn:disabled, .claim-row .claim-input:disabled { opacity: 0.55; cursor: not-allowed; }
+      .claim-btn:disabled:hover { filter: none; }
+      .claim-lock { margin: 14px 0 0; padding: 13px 16px; border-radius: 10px; font-size: 0.94rem; font-weight: 700; line-height: 1.55; background: rgba(255, 122, 122, 0.09); border: 1px solid rgba(255, 122, 122, 0.5); color: var(--danger); font-variant-numeric: tabular-nums; }
+      .claim-lock[hidden] { display: none !important; }
+      .claim-lock.is-done { background: rgba(111, 211, 72, 0.1); border-color: rgba(111, 211, 72, 0.5); color: var(--ok); }
+      .claim-prizes { background: var(--nz-green-soft); border: 1.5px solid rgba(111, 211, 72, 0.55); border-radius: 12px; padding: 18px; }
+      .claim-prizes-title { margin: 0 0 14px; color: var(--ok); font-size: 1.05rem; font-weight: 800; line-height: 1.4; }
+      .claim-prize + .claim-prize { margin-top: 18px; padding-top: 18px; border-top: 1px solid rgba(111, 211, 72, 0.3); }
+      .claim-prize-game { margin: 0 0 12px; color: var(--gold-2); font-size: 1.18rem; font-weight: 900; line-height: 1.35; }
+      .claim-prize-key-row { display: flex; gap: 10px; flex-wrap: wrap; }
+      .claim-prize-key-row .claim-prize-key { flex: 1 1 240px; width: auto; min-width: 0; color: var(--nz-green); border-color: rgba(111, 211, 72, 0.5); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 1.05rem; letter-spacing: 0.06em; }
+      .claim-prize-already { margin: 10px 0 0; color: var(--muted); font-size: 0.85rem; line-height: 1.5; }
+      .claim-copy-btn {
+        background: var(--nz-green); border: none; color: #0e2008; font-weight: 800; font-size: 0.95rem;
+        border-radius: 10px; padding: 12px 20px; min-height: 3rem; cursor: pointer; white-space: nowrap;
+      }
+      .claim-copy-btn:hover { filter: brightness(1.08); }
+      @media (max-width: 860px) {
+        .winner-list { grid-template-columns: 1fr; grid-auto-flow: row; }
+        .winner-list--13, .winner-list--26 { grid-template-rows: none; }
+      }
+      @media (max-width: 560px) {
+        .winner-row { flex-wrap: wrap; row-gap: 2px; }
+        .winner-game { flex: 1 1 100%; text-align: left; padding-left: 48px; }
+        .claim-box { padding: 18px; }
+        .claim-btn, .claim-copy-btn { flex: 1 1 100%; }
+      }
+
       footer { margin-top: 64px; border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted-2); font-size: 0.84rem; line-height: 1.7; }
       footer .f-brand { color: var(--muted); font-weight: 800; letter-spacing: 0.05em; margin-bottom: 6px; }
 
@@ -1371,6 +1443,78 @@
           <div id="voters-body"><span class="voters-loading">—</span></div>
         </div>
         <p id="stats-note" class="stats-note" hidden>Không tải được thống kê, thử tải lại trang.</p>
+      </section>
+
+
+      <!-- ===== Danh sách trúng thưởng ===== -->
+      <section class="section" id="trung-thuong">
+        <div class="sec-head">
+          <div>
+            <div class="res-head"><span class="rule-num">5</span><h2>Danh sách trúng thưởng</h2></div>
+          </div>
+        </div>
+        <p class="winners-intro">13 người dự đoán chính xác toàn bộ 8 hạng mục, mỗi người chắc chắn nhận 1 game. 26 phần thưởng còn lại được trao qua Đấu Trường Nz 2 cho 112 người đủ điểm vào Vòng Quay May Mắn. Tổng cộng 39 phần thưởng cho 36 người; 3 người trúng 2 game: BOSS, MinTamNi9, ikrenus.</p>
+        <div class="winners-video">
+          <iframe src="https://www.youtube.com/embed/U2mHv_T7oXU" title="Video quay thưởng" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+
+        <h3 class="winner-group-title">13 người dự đoán chính xác toàn bộ (21 điểm)</h3>
+        <ul class="winner-list winner-list--13">
+            <li class="winner-row"><span class="winner-rank">1.</span><span class="winner-main"><span class="winner-name">chilliesXX</span><span class="winner-code">5JW798****-chilliesXX</span></span><span class="winner-game">WinMon</span></li>
+            <li class="winner-row"><span class="winner-rank">2.</span><span class="winner-main"><span class="winner-name">Duy</span><span class="winner-code">8AAF7D****-Duy</span></span><span class="winner-game">Gatekeeper</span></li>
+            <li class="winner-row"><span class="winner-rank">3.</span><span class="winner-main"><span class="winner-name">cayloki</span><span class="winner-code">95SS5Y****-cayloki</span></span><span class="winner-game">WinMon</span></li>
+            <li class="winner-row"><span class="winner-rank">4.</span><span class="winner-main"><span class="winner-name">HoanDoan</span><span class="winner-code">9922WE****-HoanDoan</span></span><span class="winner-game">Paleo Pines</span></li>
+            <li class="winner-row"><span class="winner-rank">5.</span><span class="winner-main"><span class="winner-name">MrTux</span><span class="winner-code">BVTFRQ****-MrTux</span></span><span class="winner-game">WinMon</span></li>
+            <li class="winner-row"><span class="winner-rank">6.</span><span class="winner-main"><span class="winner-name">TranHung</span><span class="winner-code">J2AYD4****-TranHung</span></span><span class="winner-game">Cataclismo</span></li>
+            <li class="winner-row"><span class="winner-rank">7.</span><span class="winner-main"><span class="winner-name">Vigga</span><span class="winner-code">J6DUCH****-Vigga</span></span><span class="winner-game">Dungeons &amp; Degenerate Gamblers</span></li>
+            <li class="winner-row"><span class="winner-rank">8.</span><span class="winner-main"><span class="winner-name">BOSS</span><span class="winner-code">M27U5F****-BOSS</span></span><span class="winner-game">Asgard's Fall — Viking Survivors</span></li>
+            <li class="winner-row"><span class="winner-rank">9.</span><span class="winner-main"><span class="winner-name">khai5146</span><span class="winner-code">RN9HUM****-khai5146</span></span><span class="winner-game">Smalland: Survive the Wild</span></li>
+            <li class="winner-row"><span class="winner-rank">10.</span><span class="winner-main"><span class="winner-name">manuvnpro0802</span><span class="winner-code">V3TPYJ****-manuvnpro0802</span></span><span class="winner-game">Asgard's Fall</span></li>
+            <li class="winner-row"><span class="winner-rank">11.</span><span class="winner-main"><span class="winner-name">MinTamNi9</span><span class="winner-code">VUYR4Q****-MinTamNi9</span></span><span class="winner-game">Pile Up!</span></li>
+            <li class="winner-row"><span class="winner-rank">12.</span><span class="winner-main"><span class="winner-name">ATIM</span><span class="winner-code">WNH99N****-ATIM</span></span><span class="winner-game">Affogato</span></li>
+            <li class="winner-row"><span class="winner-rank">13.</span><span class="winner-main"><span class="winner-name">ikrenus</span><span class="winner-code">ZFN4WP****-ikrenus</span></span><span class="winner-game">Toy Shire</span></li>
+        </ul>
+
+        <h3 class="winner-group-title">26 người thắng Đấu Trường Nz 2</h3>
+        <ul class="winner-list winner-list--26">
+            <li class="winner-row"><span class="winner-rank">#1</span><span class="winner-main"><span class="winner-name">chuotyeuti</span><span class="winner-code">4W6277****-chuotyeuti</span></span><span class="winner-game">Blacksmith Master</span></li>
+            <li class="winner-row"><span class="winner-rank">#2</span><span class="winner-main"><span class="winner-name">phamthach147</span><span class="winner-code">FJS4R6****-phamthach147</span></span><span class="winner-game">9 Kings</span></li>
+            <li class="winner-row"><span class="winner-rank">#3</span><span class="winner-main"><span class="winner-name">Lulu</span><span class="winner-code">6WF87F****-Lulu</span></span><span class="winner-game">Hull Rupture</span></li>
+            <li class="winner-row"><span class="winner-rank">#4</span><span class="winner-main"><span class="winner-name">kirale</span><span class="winner-code">E73T64****-kirale</span></span><span class="winner-game">Immortal Life</span></li>
+            <li class="winner-row"><span class="winner-rank">#5</span><span class="winner-main"><span class="winner-name">Hazard</span><span class="winner-code">5W36X8****-Hazard</span></span><span class="winner-game">BroomSweeper</span></li>
+            <li class="winner-row"><span class="winner-rank">#6</span><span class="winner-main"><span class="winner-name">Keikan</span><span class="winner-code">9DJTX8****-Keikan</span></span><span class="winner-game">Cherry Tree High I! My! Girls!</span></li>
+            <li class="winner-row"><span class="winner-rank">#7</span><span class="winner-main"><span class="winner-name">luffybl</span><span class="winner-code">2YPQ7X****-luffybl</span></span><span class="winner-game">Chicken Invaders 2</span></li>
+            <li class="winner-row"><span class="winner-rank">#8</span><span class="winner-main"><span class="winner-name">zorrok</span><span class="winner-code">DVT5XS****-zorrok</span></span><span class="winner-game">Chicken Invaders 3</span></li>
+            <li class="winner-row"><span class="winner-rank">#9</span><span class="winner-main"><span class="winner-name">NHO</span><span class="winner-code">EFD6H5****-NHO</span></span><span class="winner-game">Chicken Invaders 5</span></li>
+            <li class="winner-row"><span class="winner-rank">#10</span><span class="winner-main"><span class="winner-name">BOSS</span><span class="winner-code">M27U5F****-BOSS</span></span><span class="winner-game">Chronicle of Vinland</span></li>
+            <li class="winner-row"><span class="winner-rank">#11</span><span class="winner-main"><span class="winner-name">bl4ckrabbjt</span><span class="winner-code">3BZGY7****-bl4ckrabbjt</span></span><span class="winner-game">Cornucopia</span></li>
+            <li class="winner-row"><span class="winner-rank">#12</span><span class="winner-main"><span class="winner-name">minuszero0</span><span class="winner-code">PNM4MU****-minuszero0</span></span><span class="winner-game">Creatures of Ava</span></li>
+            <li class="winner-row"><span class="winner-rank">#13</span><span class="winner-main"><span class="winner-name">ph0h0alam1</span><span class="winner-code">KNYWPD****-ph0h0alam1</span></span><span class="winner-game">Corpse Factory</span></li>
+            <li class="winner-row"><span class="winner-rank">#14</span><span class="winner-main"><span class="winner-name">thanh62257</span><span class="winner-code">P6ZKJN****-thanh62257</span></span><span class="winner-game">Crab God</span></li>
+            <li class="winner-row"><span class="winner-rank">#15</span><span class="winner-main"><span class="winner-name">ikrenus</span><span class="winner-code">ZFN4WP****-ikrenus</span></span><span class="winner-game">Ctrl Alt Ego</span></li>
+            <li class="winner-row"><span class="winner-rank">#16</span><span class="winner-main"><span class="winner-name">Noody</span><span class="winner-code">6B4KP5****-Noody</span></span><span class="winner-game">Dandara: Trials of Fear Edition</span></li>
+            <li class="winner-row"><span class="winner-rank">#17</span><span class="winner-main"><span class="winner-name">MinTamNi9</span><span class="winner-code">VUYR4Q****-MinTamNi9</span></span><span class="winner-game">Everwarder</span></li>
+            <li class="winner-row"><span class="winner-rank">#18</span><span class="winner-main"><span class="winner-name">YasuomisQ</span><span class="winner-code">PHQFQT****-YasuomisQ</span></span><span class="winner-game">Flock Around</span></li>
+            <li class="winner-row"><span class="winner-rank">#19</span><span class="winner-main"><span class="winner-name">paulinem3751</span><span class="winner-code">MPK28R****-paulinem3751</span></span><span class="winner-game">Grandma, No!</span></li>
+            <li class="winner-row"><span class="winner-rank">#20</span><span class="winner-main"><span class="winner-name">Horus12</span><span class="winner-code">RVBDXR****-Horus12</span></span><span class="winner-game">Greenhearth Necromancer</span></li>
+            <li class="winner-row"><span class="winner-rank">#21</span><span class="winner-main"><span class="winner-name">haruto7077</span><span class="winner-code">K475VP****-haruto7077</span></span><span class="winner-game">Harvest Moon: Light of Hope Special Edition</span></li>
+            <li class="winner-row"><span class="winner-rank">#22</span><span class="winner-main"><span class="winner-name">Dương</span><span class="winner-code">NMEE5A****-Dương</span></span><span class="winner-game">Harvest Moon: One World</span></li>
+            <li class="winner-row"><span class="winner-rank">#23</span><span class="winner-main"><span class="winner-name">Nobiku</span><span class="winner-code">GDTTVV****-Nobiku</span></span><span class="winner-game">ISLANDERS</span></li>
+            <li class="winner-row"><span class="winner-rank">#24</span><span class="winner-main"><span class="winner-name">LeThu</span><span class="winner-code">DSKCBV****-LeThu</span></span><span class="winner-game">Jason Maxx</span></li>
+            <li class="winner-row"><span class="winner-rank">#25</span><span class="winner-main"><span class="winner-name">tung</span><span class="winner-code">UW7P5S****-tung</span></span><span class="winner-game">Jenny LeClue - Detectivu</span></li>
+            <li class="winner-row"><span class="winner-rank">#26</span><span class="winner-main"><span class="winner-name">Thearesia</span><span class="winner-code">GWMH7T****-Thearesia</span></span><span class="winner-game">Just a To the Moon Series Beach Episode</span></li>
+        </ul>
+
+        <div class="claim-box">
+          <h3>Nhận thưởng</h3>
+          <p class="claim-hint">Nhập mã số tham gia của bạn để nhận key game.</p>
+          <div class="claim-row">
+            <input class="gen-input claim-input" id="claim-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Mã số tham gia" aria-label="Mã số tham gia" />
+            <button class="claim-btn" id="claim-btn" type="button">Nhận thưởng</button>
+          </div>
+          <p class="claim-lock" id="claim-lock" role="status" aria-live="polite" hidden></p>
+          <div class="claim-result" id="claim-result" role="status" aria-live="polite" hidden></div>
+        </div>
       </section>
 
       <footer>
@@ -2910,6 +3054,217 @@
         t.classList.add("show");
         setTimeout(function () { t.classList.remove("show"); }, 2600);
       }
+      /* ===== Nhận thưởng (mục 5) =====
+         Mọi mã đúng định dạng đều gửi lên server nhận thưởng (Apps Script,
+         cùng endpoint GA01_APPS_SCRIPT_URL của luồng vote) bằng POST JSON
+         {"action":"claim","code":"..."} với Content-Type text/plain để
+         đọc được JSON trả về mà không bị chặn preflight CORS.
+         Key chỉ hiện trên màn hình trong panel kết quả — TUYỆT ĐỐI không
+         lưu key vào localStorage hay bất cứ đâu.
+         Chống mò mã: đếm số lần server trả lỗi liên tiếp; đủ 5 lần thì
+         khoá form 1 giờ, các lần khoá sau tăng dần 2h, 4h, 8h, 24h.
+         Trạng thái khoá lưu ở localStorage khóa goty2026_claim_guard
+         (chỉ gồm bộ đếm + mốc hết khoá, không chứa mã hay key).
+         Mã sai định dạng và lỗi mạng không tính vào bộ đếm; nhận thưởng
+         thành công thì xoá bộ đếm sai. */
+      (function initClaim() {
+        var input = $("claim-input"), btn = $("claim-btn"), result = $("claim-result"), lockEl = $("claim-lock");
+        if (!input || !btn || !result) return;
+        var LS_CLAIM_GUARD_KEY = "goty2026_claim_guard";
+        var CLAIM_MAX_FAILS = 5;
+        var CLAIM_LOCK_HOURS = [1, 2, 4, 8, 24];
+        var busy = false;
+        var lockTimer = null;
+        function loadGuard() {
+          try {
+            var g = JSON.parse(lsGet(LS_CLAIM_GUARD_KEY) || "null");
+            if (g && typeof g.fails === "number" && typeof g.lockLevel === "number" && typeof g.lockedUntil === "number") return g;
+          } catch (e) { /* dữ liệu hỏng thì đếm lại từ đầu */ }
+          return { fails: 0, lockLevel: 0, lockedUntil: 0 };
+        }
+        function saveGuard(g) { lsSet(LS_CLAIM_GUARD_KEY, JSON.stringify(g)); }
+        function lockWaitMs() {
+          var g = loadGuard();
+          return g.lockedUntil > Date.now() ? g.lockedUntil - Date.now() : 0;
+        }
+        function fmtClaimWait(ms) {
+          var s = Math.ceil(ms / 1000);
+          var h = Math.floor(s / 3600);
+          var m = Math.floor((s % 3600) / 60);
+          var r = s % 60;
+          return h + ":" + (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r;
+        }
+        function stopLockTimer() { if (lockTimer) { clearInterval(lockTimer); lockTimer = null; } }
+        /* Áp trạng thái khoá lên form kèm đếm ngược ngay tại khối nhận
+           thưởng. Hết giờ: tự mở khoá và báo "Đã hết thời gian chờ".
+           Trả về true nếu form đang bị khoá. */
+        function refreshLock() {
+          var wait = lockWaitMs();
+          if (wait > 0) {
+            input.disabled = true;
+            btn.disabled = true;
+            if (lockEl) {
+              lockEl.hidden = false;
+              lockEl.className = "claim-lock";
+              lockEl.textContent = "Bạn đã nhập sai quá nhiều lần. Vui lòng chờ " + fmtClaimWait(wait) + " nữa rồi thử lại.";
+            }
+            if (!lockTimer) lockTimer = setInterval(refreshLock, 500);
+            return true;
+          }
+          if (lockTimer) {
+            /* Vừa hết hạn khoá trong lúc đang đếm ngược trên trang này */
+            stopLockTimer();
+            var g = loadGuard();
+            g.lockedUntil = 0;
+            g.fails = 0;
+            saveGuard(g);
+            input.disabled = false;
+            if (!busy) btn.disabled = false;
+            if (lockEl) {
+              lockEl.hidden = false;
+              lockEl.className = "claim-lock is-done";
+              lockEl.textContent = "Đã hết thời gian chờ";
+            }
+          }
+          return false;
+        }
+        function showMessage(text, kind) {
+          result.hidden = false;
+          result.innerHTML = "";
+          var p = document.createElement("p");
+          p.className = "claim-msg " + kind;
+          p.textContent = text;
+          result.appendChild(p);
+        }
+        function showPrizes(prizes) {
+          result.hidden = false;
+          result.innerHTML = "";
+          var panel = document.createElement("div");
+          panel.className = "claim-prizes";
+          var title = document.createElement("p");
+          title.className = "claim-prizes-title";
+          title.textContent = "Chúc mừng! Bạn đã trúng thưởng";
+          panel.appendChild(title);
+          prizes.forEach(function (prize) {
+            prize = prize || {};
+            var gameName = String(prize.game || "");
+            var keyValue = String(prize.key || "");
+            var block = document.createElement("div");
+            block.className = "claim-prize";
+            var game = document.createElement("p");
+            game.className = "claim-prize-game";
+            game.textContent = gameName;
+            block.appendChild(game);
+            var row = document.createElement("div");
+            row.className = "claim-prize-key-row";
+            var keyInput = document.createElement("input");
+            keyInput.className = "gen-input claim-prize-key";
+            keyInput.type = "text";
+            keyInput.readOnly = true;
+            keyInput.value = keyValue;
+            keyInput.setAttribute("aria-label", gameName ? "Key game " + gameName : "Key game");
+            var copyBtn = document.createElement("button");
+            copyBtn.className = "claim-copy-btn";
+            copyBtn.type = "button";
+            copyBtn.textContent = "Sao chép key";
+            copyBtn.addEventListener("click", function () {
+              function done() {
+                copyBtn.textContent = "Đã sao chép";
+                showToast("Đã sao chép key");
+                setTimeout(function () { copyBtn.textContent = "Sao chép key"; }, 2200);
+              }
+              function fallback() {
+                keyInput.select();
+                try { document.execCommand("copy"); } catch (e) { /* bỏ qua */ }
+                if (window.getSelection) window.getSelection().removeAllRanges();
+                done();
+              }
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(keyValue).then(done).catch(fallback);
+              } else { fallback(); }
+            });
+            row.appendChild(keyInput);
+            row.appendChild(copyBtn);
+            block.appendChild(row);
+            if (prize.already) {
+              var already = document.createElement("p");
+              already.className = "claim-prize-already";
+              already.textContent = prize.claimedAt ? "Đã nhận lúc " + prize.claimedAt : "Đã nhận trước đó";
+              block.appendChild(already);
+            }
+            panel.appendChild(block);
+          });
+          result.appendChild(panel);
+        }
+        /* Server trả lỗi: tăng bộ đếm sai liên tiếp; đủ 5 lần thì khoá
+           form theo bậc 1h, 2h, 4h, 8h, 24h rồi đếm lại từ đầu. */
+        function recordServerError() {
+          var g = loadGuard();
+          g.fails += 1;
+          if (g.fails >= CLAIM_MAX_FAILS) {
+            var hours = CLAIM_LOCK_HOURS[Math.min(g.lockLevel, CLAIM_LOCK_HOURS.length - 1)];
+            g.lockedUntil = Date.now() + hours * 3600 * 1000;
+            g.lockLevel += 1;
+            g.fails = 0;
+          }
+          saveGuard(g);
+        }
+        function clearFails() {
+          var g = loadGuard();
+          g.fails = 0;
+          g.lockedUntil = 0;
+          saveGuard(g);
+        }
+        function submitClaim() {
+          if (busy) return;
+          if (refreshLock()) return;
+          /* Chuẩn hoá mã: cắt khoảng trắng, lấy phần trước dấu "-" đầu
+             tiên, chuyển chữ hoa */
+          var code = String(input.value || "").trim().split("-")[0].trim().toUpperCase();
+          if (lockEl) lockEl.hidden = true;
+          /* Mã sai định dạng: báo ngay, không gửi lên server, không tính
+             là lần sai */
+          if (!isValidGiveawayCode(code)) {
+            showMessage("Mã không hợp lệ", "is-error");
+            return;
+          }
+          busy = true;
+          btn.disabled = true;
+          btn.textContent = "Đang kiểm tra...";
+          fetch(GA01_APPS_SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "claim", code: code })
+          }).then(function (res) {
+            return res.json();
+          }).then(function (data) {
+            if (data && data.ok === true && Array.isArray(data.prizes) && data.prizes.length) {
+              clearFails();
+              showPrizes(data.prizes);
+            } else if (data && data.ok === false) {
+              recordServerError();
+              showMessage(typeof data.error === "string" && data.error ? data.error : "Không kết nối được, vui lòng thử lại.", "is-error");
+            } else {
+              showMessage("Không kết nối được, vui lòng thử lại.", "is-error");
+            }
+          }).catch(function () {
+            /* Lỗi mạng / không đọc được phản hồi: không tính vào bộ đếm sai */
+            showMessage("Không kết nối được, vui lòng thử lại.", "is-error");
+          }).then(function () {
+            busy = false;
+            btn.textContent = "Nhận thưởng";
+            btn.disabled = false;
+            /* Nếu lần sai này vừa chạm ngưỡng khoá thì khoá form ngay */
+            refreshLock();
+          });
+        }
+        btn.addEventListener("click", submitClaim);
+        input.addEventListener("keydown", function (e) {
+          if (e.key === "Enter") { e.preventDefault(); submitClaim(); }
+        });
+        /* Mở trang khi đang trong thời gian khoá: khoá form + đếm ngược */
+        refreshLock();
+      })();
       /* ===== Menu avatar ===== */
       var avatarBtn = $("avatar-btn"), avatarMenu = $("avatar-menu");
       avatarBtn.addEventListener("click", function (e) {
